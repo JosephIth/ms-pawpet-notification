@@ -1,0 +1,38 @@
+server:
+  port: 8086
+
+email:
+  from: noreply@pawpet.com
+
+spring:
+  application:
+    name: ms-notifications
+  # RabbitMQ Configuration
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+  # Mail Configuration (using MailHog for development)
+  mail:
+    host: localhost
+    port: 1025
+    username: ""
+    password: ""
+    protocol: smtp
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+# Custom RabbitMQ settings
+rabbitmq:
+  exchange:
+    name: pawpet.notifications.v2
+  queue:
+    hospitalization-discharged: pawpet.notifications.hospitalization.discharged.v2
+  routing-key:
+    hospitalization-discharged: hospitalization.discharged.v2
